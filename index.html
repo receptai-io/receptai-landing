@@ -1,746 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReceptAI — Never Miss a Review. Never Miss a Call.</title>
-<meta name="description" content="ReceptAI runs two AI voice agents for your business: one follows up after every job to lock in 5-star reviews, one answers the phone so you never miss a lead. Automatic, around the clock.">
-<link rel="icon" type="image/png" href="logo.png">
-<meta property="og:title" content="ReceptAI — Never Miss a Review. Never Miss a Call.">
-<meta property="og:description" content="AI voice agents that win you 5-star reviews automatically and answer every call, 24/7.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReceptAI | AI Receptionist and Google Review Automation</title>
+<meta name="description" content="ReceptAI answers every call and asks happy customers for Google reviews. AI voice agents for Australian clinics, salons and service businesses. No lock-in.">
+<link rel="canonical" href="https://receptai.io">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="ReceptAI | AI Receptionist and Google Review Automation">
+<meta property="og:description" content="ReceptAI answers every call and asks happy customers for Google reviews. AI voice agents for Australian clinics, salons and service businesses. No lock-in.">
 <meta property="og:image" content="https://receptai.io/logo.png">
 <meta property="og:url" content="https://receptai.io">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0e17;
-    --surface:#121829;
-    --surface-2:#1a2236;
-    --border:#262f47;
-    --ink:#edf1f7;
-    --ink-dim:#8c97ae;
-    --ink-faint:#5b6680;
-    --gold:#f2b84b;
-    --gold-dim:rgba(242,184,75,0.13);
-    --gold-line:rgba(242,184,75,0.35);
-    --cyan:#4fd1e8;
-    --cyan-dim:rgba(79,209,232,0.13);
-    --cyan-line:rgba(79,209,232,0.35);
-    --coral:#e8694f;
-    --coral-dim:rgba(232,105,79,0.14);
-    --radius:14px;
-    --maxw:1180px;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    font-size:16px;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{
-    font-family:'Sora',sans-serif;
-    font-weight:700;
-    letter-spacing:-0.01em;
-    margin:0;
-  }
-  .mono{
-    font-family:'IBM Plex Mono',monospace;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  ::selection{background:var(--gold-dim);}
-  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
-
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
-  section{padding:96px 0;}
-  @media (max-width:720px){section{padding:64px 0;}}
-
-  .eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--ink-dim);
-    display:flex;align-items:center;gap:10px;
-    margin-bottom:18px;
-  }
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
-  .eyebrow.gold .dot{background:var(--gold);box-shadow:0 0 8px var(--gold);}
-
-  /* ---------- HEADER ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,14,23,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 28px;max-width:var(--maxw);margin:0 auto;
-  }
-  .logo{font-family:'Sora',sans-serif;font-weight:700;font-size:19px;letter-spacing:-0.02em;}
-  .logo span{color:var(--cyan);}
-  .navlinks{display:flex;gap:32px;font-size:14.5px;color:var(--ink-dim);}
-  .navlinks a:hover{color:var(--ink);}
-  .navcta{
-    font-size:14px;font-weight:600;
-    background:var(--ink);color:var(--bg);
-    padding:10px 18px;border-radius:999px;
-    transition:transform .15s ease;
-  }
-  .navcta:hover{transform:translateY(-1px);}
-  @media (max-width:760px){.navlinks{display:none;}}
-
-  /* ---------- HERO ---------- */
-  .hero{padding-top:72px;padding-bottom:60px;}
-  .hero-grid{
-    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
-  }
-  @media (max-width:920px){.hero-grid{grid-template-columns:1fr;}}
-
-  .hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.06;color:var(--ink);}
-  .hero h1 em{
-    font-style:normal;color:var(--bg);
-    background:linear-gradient(90deg,var(--cyan),var(--gold));
-    padding:2px 10px;border-radius:8px;
-    box-decoration-break:clone;-webkit-box-decoration-break:clone;
-  }
-  .hero p.lede{
-    margin-top:22px;font-size:18px;color:var(--ink-dim);max-width:520px;
-  }
-  .hero-ctas{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap;}
-  .btn-primary{
-    font-weight:600;font-size:15.5px;
-    background:linear-gradient(90deg,var(--cyan),var(--gold));
-    color:#0a0e17;padding:14px 26px;border-radius:999px;
-    box-shadow:0 8px 26px rgba(79,209,232,0.18);
-    transition:transform .15s ease, box-shadow .15s ease;
-    display:inline-block;
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(79,209,232,0.26);}
-  .hero-sub{font-size:13.5px;color:var(--ink-faint);}
-
-  /* live call log */
-  .calllog{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:18px;
-    overflow:hidden;
-    position:relative;
-    height:430px;
-  }
-  .calllog::before, .calllog::after{
-    content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;
-  }
-  .calllog::before{top:0;background:linear-gradient(var(--surface),transparent);}
-  .calllog::after{bottom:0;background:linear-gradient(transparent,var(--surface));}
-  .calllog-head{
-    display:flex;align-items:center;justify-content:space-between;
-    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-faint);
-    padding:2px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;
-    position:relative;z-index:3;background:var(--surface);
-  }
-  .calllog-head .live{display:flex;align-items:center;gap:6px;color:var(--cyan);}
-  .calllog-head .live .pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
-
-  .calllog-track{
-    display:flex;flex-direction:column;gap:10px;
-    animation:scrollLog 26s linear infinite;
-    padding-top:4px;
-  }
-  .calllog:hover .calllog-track{animation-play-state:paused;}
-  @keyframes scrollLog{0%{transform:translateY(0);}100%{transform:translateY(-50%);}}
-
-  .callcard{
-    border:1px solid var(--border);
-    background:var(--surface-2);
-    border-radius:10px;
-    padding:12px 14px;
-    display:flex;flex-direction:column;gap:6px;
-  }
-  .callcard.cyan{border-left:3px solid var(--cyan);}
-  .callcard.gold{border-left:3px solid var(--gold);}
-  .callcard.alert{border-left:3px solid var(--coral);}
-  .callcard .row1{display:flex;justify-content:space-between;align-items:baseline;}
-  .callcard .time{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-faint);}
-  .callcard .agent{font-size:11.5px;font-weight:600;}
-  .callcard.cyan .agent{color:var(--cyan);}
-  .callcard.gold .agent{color:var(--gold);}
-  .callcard.alert .agent{color:var(--coral);}
-  .callcard .desc{font-size:13.5px;color:var(--ink-dim);}
-  .callcard .outcome{
-    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
-    display:inline-flex;align-items:center;gap:6px;margin-top:2px;
-  }
-  .callcard.cyan .outcome{color:var(--cyan);}
-  .callcard.gold .outcome{color:var(--gold);}
-  .callcard.alert .outcome{color:var(--coral);}
-
-  @media (prefers-reduced-motion: reduce){
-    .calllog-track{animation:none;}
-    .calllog-head .pulse{animation:none;}
-  }
-
-  /* ---------- TWO SYSTEMS ---------- */
-  .section-head{max-width:620px;margin-bottom:48px;}
-  .section-head h2{font-size:clamp(26px,3vw,38px);}
-  .section-head p{color:var(--ink-dim);font-size:16.5px;margin-top:14px;}
-
-  .systems-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-  @media (max-width:860px){.systems-grid{grid-template-columns:1fr;}}
-
-  .system-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:32px;
-    position:relative;
-    overflow:hidden;
-  }
-  .system-card.cyan{border-top:2px solid var(--cyan);}
-  .system-card.gold{border-top:2px solid var(--gold);}
-  .system-tag{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;
-    text-transform:uppercase;padding:5px 10px;border-radius:999px;
-    display:inline-block;margin-bottom:18px;
-  }
-  .system-card.cyan .system-tag{background:var(--cyan-dim);color:var(--cyan);}
-  .system-card.gold .system-tag{background:var(--gold-dim);color:var(--gold);}
-  .system-card h3{font-size:24px;margin-bottom:6px;}
-  .system-card .when{font-size:14.5px;color:var(--ink-dim);margin-bottom:22px;}
-
-  .mini-transcript{
-    background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
-    padding:16px;margin-bottom:22px;
-  }
-  .mini-transcript .line{font-size:13.5px;margin-bottom:10px;color:var(--ink-dim);}
-  .mini-transcript .line:last-child{margin-bottom:0;}
-  .mini-transcript .who{font-weight:600;color:var(--ink);}
-  .system-card.cyan .mini-transcript .who.agent{color:var(--cyan);}
-  .system-card.gold .mini-transcript .who.agent{color:var(--gold);}
-
-  .feature-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:11px;}
-  .feature-list li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-dim);align-items:flex-start;}
-  .feature-list li::before{content:"";width:6px;height:6px;border-radius:50%;margin-top:7px;flex:none;}
-  .system-card.cyan .feature-list li::before{background:var(--cyan);}
-  .system-card.gold .feature-list li::before{background:var(--gold);}
-  .system-price{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;}
-  .system-price span{font-family:'Inter',sans-serif;font-weight:500;font-size:13.5px;color:var(--ink-faint);}
-
-  .video-wrap{
-    position:relative;width:100%;padding-top:56.25%;
-    border-radius:12px;overflow:hidden;margin-bottom:22px;
-    border:1px solid var(--border);background:#000;
-  }
-  .video-wrap iframe{
-    position:absolute;top:0;left:0;width:100%;height:100%;border:0;
-  }
-
-  /* ---------- HOW IT WORKS (two tracks) ---------- */
-  .tracks{display:flex;flex-direction:column;gap:18px;}
-  .track{
-    background:var(--surface);border:1px solid var(--border);border-radius:18px;
-    padding:28px 32px;
-  }
-  .track-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
-  .track-badge{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;
-    text-transform:uppercase;padding:5px 10px;border-radius:999px;
-  }
-  .track.cyan .track-badge{background:var(--cyan-dim);color:var(--cyan);}
-  .track.gold .track-badge{background:var(--gold-dim);color:var(--gold);}
-  .track-head h3{font-size:19px;}
-  .track-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  @media (max-width:780px){.track-steps{grid-template-columns:1fr;}}
-  .step .num{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-faint);margin-bottom:8px;
-  }
-  .track.cyan .step .num{color:var(--cyan);}
-  .track.gold .step .num{color:var(--gold);}
-  .step h4{font-size:15.5px;font-weight:600;margin-bottom:6px;color:var(--ink);font-family:'Inter',sans-serif;}
-  .step p{font-size:14px;color:var(--ink-dim);margin:0;}
-
-  /* ---------- PRICING ---------- */
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
-  @media (max-width:920px){.pricing-grid{grid-template-columns:1fr;}}
-  .price-card{
-    background:var(--surface);border:1px solid var(--border);border-radius:18px;
-    padding:30px;display:flex;flex-direction:column;position:relative;
-  }
-  .price-card.gold-edge{border-color:var(--gold-line);}
-  .price-card.cyan-edge{border-color:var(--cyan-line);}
-  .price-card.bundle{
-    background:linear-gradient(160deg,rgba(242,184,75,0.07),rgba(79,209,232,0.07));
-    border:1px solid transparent;
-    background-clip:padding-box;
-    box-shadow:0 0 0 1px rgba(242,184,75,0.25), 0 0 0 1px rgba(79,209,232,0.15) inset;
-  }
-  .badge-popular{
-    position:absolute;top:-12px;right:24px;
-    background:linear-gradient(90deg,var(--cyan),var(--gold));
-    color:#0a0e17;font-size:11.5px;font-weight:700;
-    padding:5px 12px;border-radius:999px;font-family:'IBM Plex Mono',monospace;
-  }
-  .price-card .pname{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
-  .price-card .pamount{font-family:'Sora',sans-serif;font-weight:800;font-size:36px;margin-bottom:2px;}
-  .price-card .pamount span{font-size:14px;font-weight:500;color:var(--ink-faint);font-family:'Inter',sans-serif;}
-  .price-card .pdesc{font-size:14px;color:var(--ink-dim);margin-bottom:20px;}
-  .price-card ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:10px;flex:1;}
-  .price-card li{font-size:13.8px;color:var(--ink-dim);display:flex;gap:9px;align-items:flex-start;}
-  .price-card li::before{content:"✓";color:var(--cyan);flex:none;font-weight:700;}
-  .price-card.bundle li::before{color:var(--gold);}
-  .price-cta{
-    text-align:center;font-weight:600;font-size:14.5px;
-    border:1px solid var(--border);border-radius:999px;padding:11px;
-    transition:background .15s ease;
-  }
-  .price-cta:hover{background:var(--surface-2);}
-  .price-card.bundle .price-cta{
-    background:linear-gradient(90deg,var(--cyan),var(--gold));color:#0a0e17;border:none;
-  }
-
-  /* ---------- FINAL CTA ---------- */
-  .finalcta{
-    text-align:center;background:var(--surface);border:1px solid var(--border);
-    border-radius:24px;padding:64px 32px;
-  }
-  .finalcta h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:16px;}
-  .finalcta p{color:var(--ink-dim);font-size:16px;margin-bottom:30px;}
-
-  footer{
-    border-top:1px solid var(--border);padding:32px 0;
-    display:flex;justify-content:space-between;align-items:center;
-    font-size:13.5px;color:var(--ink-faint);flex-wrap:wrap;gap:12px;
-  }
-
-  /* ---------- MISSED-CALL CALCULATOR ---------- */
-  .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start;}
-  @media (max-width:920px){.calc{grid-template-columns:1fr;}}
-  .calc-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;}
-  .calc-card h3{font-size:18px;margin-bottom:4px;}
-  .calc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
-  .calc-chips button{font:500 13.5px 'Inter',sans-serif;color:var(--ink-dim);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:9px 15px;cursor:pointer;}
-  .calc-chips button.on{color:#0a0e17;background:linear-gradient(90deg,var(--cyan),var(--gold));border-color:transparent;font-weight:600;}
-  .calc-note{font-size:12.5px;color:var(--ink-faint);}
-  .calc-f{margin:20px 0 0;}
-  .calc-f label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:500;margin-bottom:8px;}
-  .calc-f output{font-family:'IBM Plex Mono',monospace;color:var(--cyan);}
-  .calc-f small{display:block;color:var(--ink-faint);font-size:12.5px;margin-top:6px;}
-  .calc input[type=range]{width:100%;accent-color:var(--cyan);}
-  .calc details{margin-top:22px;border-top:1px solid var(--border);padding-top:14px;}
-  .calc summary{cursor:pointer;font-size:14px;color:var(--ink-dim);}
-  .calc-result{border-top:2px solid var(--gold);}
-  .calc-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);}
-  .calc-big{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:10px 0 6px;color:var(--gold);}
-  .calc-sub{color:var(--ink-dim);font-size:14.5px;}
-  .calc-locked{margin-top:22px;border-top:1px solid var(--border);padding-top:20px;}
-  .calc-locked h4{font-family:'Sora',sans-serif;font-size:16px;margin:0 0 6px;}
-  .calc-blur{filter:blur(6px);user-select:none;pointer-events:none;margin:14px 0;}
-  .calc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
-  .calc-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;}
-  .calc-kpi b{display:block;font-family:'Sora',sans-serif;font-size:21px;color:var(--cyan);}
-  .calc-kpi span{font-size:12.5px;color:var(--ink-dim);}
-  .calc-form{display:grid;gap:10px;margin-top:14px;}
-  .calc-form input[type=text],.calc-form input[type=email],.calc-form input[type=tel]{width:100%;font:15px 'Inter',sans-serif;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-  .calc-form input::placeholder{color:var(--ink-faint);}
-  .calc-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  @media (max-width:520px){.calc-form .two{grid-template-columns:1fr;}}
-  .calc-consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-dim);}
-  .calc-consent input{margin-top:3px;accent-color:var(--cyan);}
-  .calc-btn{border:0;cursor:pointer;font:600 15px 'Inter',sans-serif;background:linear-gradient(90deg,var(--cyan),var(--gold));color:#0a0e17;padding:14px 22px;border-radius:999px;}
-  .calc-btn:disabled{opacity:.6;cursor:default;}
-  .calc-msg{font-size:13.5px;color:var(--ink-dim);min-height:18px;}
-  .calc-msg.err{color:var(--coral);}
-  .calc-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
-  .calc-foot{font-size:12px;color:var(--ink-faint);margin-top:16px;}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-
-<header>
-  <div class="nav">
-    <div class="logo"><img src="logo.png" alt="ReceptAI" style="height:30px;display:block;"></div>
-    <nav class="navlinks">
-      <a href="#reputation">Reputation Engine</a>
-      <a href="#receptionist">AI Receptionist</a>
-      <a href="#calculator">Missed-Call Calculator</a>
-      <a href="#pricing">Pricing</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="ReceptAI home"><img src="/logo.png" alt="ReceptAI" width="140" height="34"></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/calculator/">Calculator</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+      <a class="btn btn-primary btn-mobile" href="https://calendly.com/ninosasa-trades/30min">Book a Free Demo</a>
     </nav>
-    <a class="navcta" href="https://calendly.com/ninosasa-trades/30min">Book a Demo</a>
+    <div class="nav-right">
+      <a class="tel" href="tel:0423037860">0423 037 860</a>
+      <a class="btn btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free Demo</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
   </div>
 </header>
-
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow gold"><span class="dot"></span>AI Voice Systems for Australian Small Business</div>
-      <h1>Never miss a <em>review</em>.<br>Never miss a call.</h1>
-      <p class="lede">ReceptAI runs two AI voice agents for your business — one follows up after every job to lock in 5-star reviews, one answers the phone when it rings so you never lose a lead. Together they protect your reputation and capture every enquiry, automatically.</p>
-      <div class="hero-ctas">
-        <a class="btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo →</a>
-        <span class="hero-sub">No lock-in. Cancel anytime.</span>
-      </div>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">AI voice agents for Australian service businesses</span>
+    <h1>Never miss a call. <em>Never miss a review.</em></h1>
+    <p class="lede">ReceptAI answers the calls you can't get to and asks happy customers for a Google review, so every enquiry is captured and your reputation keeps growing. It runs around the clock, without you lifting a finger.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo</a>
+      <a class="btn btn-ghost btn-lg" href="/calculator/">Missed-call calculator</a>
     </div>
-
-    <div class="calllog">
-      <div class="calllog-head">
-        <span>CALL LOG — TODAY</span>
-        <span class="live"><span class="pulse"></span>LIVE</span>
-      </div>
-      <div class="calllog-track" id="calllogTrack">
-        <div class="callcard gold">
-          <div class="row1"><span class="time">11:32</span><span class="agent">EMMA — REPUTATION</span></div>
-          <div class="desc">Follow-up call to Dave, 2 hrs after job completion</div>
-          <div class="outcome">→ 5★ Google review sent</div>
-        </div>
-        <div class="callcard cyan">
-          <div class="row1"><span class="time">09:14</span><span class="agent">JAKE — RECEPTIONIST</span></div>
-          <div class="desc">Missed call answered in 2 rings — hot water emergency</div>
-          <div class="outcome">→ Enquiry captured, sent to owner</div>
-        </div>
-        <div class="callcard alert">
-          <div class="row1"><span class="time">16:48</span><span class="agent">EMMA — REPUTATION</span></div>
-          <div class="desc">Follow-up call to Sarah — sentiment flagged unhappy</div>
-          <div class="outcome">→ Owner alerted privately</div>
-        </div>
-        <div class="callcard cyan">
-          <div class="row1"><span class="time">13:05</span><span class="agent">JAKE — RECEPTIONIST</span></div>
-          <div class="desc">After-hours call, new lead asking about pricing</div>
-          <div class="outcome">→ Lead details captured by SMS</div>
-        </div>
-        <div class="callcard cyan">
-          <div class="row1"><span class="time">18:20</span><span class="agent">JAKE — RECEPTIONIST</span></div>
-          <div class="desc">Missed call answered while owner was on a job</div>
-          <div class="outcome">→ Enquiry captured, sent to owner</div>
-        </div>
-        <!-- duplicate set for seamless loop -->
-        <div class="callcard gold">
-          <div class="row1"><span class="time">11:32</span><span class="agent">EMMA — REPUTATION</span></div>
-          <div class="desc">Follow-up call to Dave, 2 hrs after job completion</div>
-          <div class="outcome">→ 5★ Google review sent</div>
-        </div>
-        <div class="callcard cyan">
-          <div class="row1"><span class="time">09:14</span><span class="agent">JAKE — RECEPTIONIST</span></div>
-          <div class="desc">Missed call answered in 2 rings — hot water emergency</div>
-          <div class="outcome">→ Enquiry captured, sent to owner</div>
-        </div>
-        <div class="callcard alert">
-          <div class="row1"><span class="time">16:48</span><span class="agent">EMMA — REPUTATION</span></div>
-          <div class="desc">Follow-up call to Sarah — sentiment flagged unhappy</div>
-          <div class="outcome">→ Owner alerted privately</div>
-        </div>
-        <div class="callcard cyan">
-          <div class="row1"><span class="time">18:20</span><span class="agent">JAKE — RECEPTIONIST</span></div>
-          <div class="desc">Missed call answered while owner was on a job</div>
-          <div class="outcome">→ Enquiry captured, sent to owner</div>
-        </div>
-      </div>
-    </div>
+    <p class="hero-note">No lock-in. Cancel anytime.</p>
   </div>
-</section>
+  <div class="callbox" aria-label="Example call log">
+    <div class="callbox-head"><span>Today's calls</span><span class="tag">Illustrative example</span></div>
+    <div class="call"><time>8:42 pm</time><b>After-hours call</b><span>New patient asking about a check-up</span><span class="out" style="grid-column:2">Details captured and sent to the practice</span></div>
+    <div class="call"><time>12:15 pm</time><b>Front desk busy</b><span>Caller asking about opening hours and fees</span><span class="out" style="grid-column:2">Questions answered, enquiry sent to the team</span></div>
+    <div class="call"><time>3:30 pm</time><b>Follow-up after a visit</b><span>Patient says the appointment went well</span><span class="out gold" style="grid-column:2">Google review link sent</span></div>
+    <div class="call"><time>5:10 pm</time><b>Follow-up after a visit</b><span>Patient mentions a problem</span><span class="out warn" style="grid-column:2">Owner alerted privately</span></div>
+  </div>
+</div></section>
 
-<section id="systems">
+<section><div class="wrap">
+  <div class="section-head center"><span class="eyebrow">Two agents, one goal</span><h2>Cover both ends of the phone call</h2><p>Most practices lose business in two places: calls that go unanswered, and happy customers who never get asked for a review. ReceptAI has an agent for each.</p></div>
+  <div class="grid2">
+    <div class="card"><span class="pill cyan">Inbound</span><h3>AI Receptionist</h3><p>Answers when the phone rings, including after hours and when your team is busy.</p>
+      <ul class="checks"><li>Answers every call, 24/7</li><li>Takes the caller's name, number and reason for calling</li><li>Sends the enquiry straight to your phone</li><li>Handles common questions about hours, services and pricing</li></ul>
+      <p style="margin:22px 0 0"><a class="btn btn-ghost" href="/how-it-works/#receptionist">How the receptionist works</a></p></div>
+    <div class="card goldc"><span class="pill gold">Outbound</span><h3>Reputation Engine</h3><p>Calls customers after their visit and turns good experiences into Google reviews.</p>
+      <ul class="checks"><li>Calls every customer a couple of hours after the job</li><li>Listens to how they sound, not just what they say</li><li>Happy customers get a Google review link by SMS</li><li>Unhappy customers are flagged to you privately first</li></ul>
+      <p style="margin:22px 0 0"><a class="btn btn-ghost" href="/how-it-works/#reputation">How the Reputation Engine works</a></p></div>
+  </div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="section-head center"><span class="eyebrow">How it works</span><h2>Simple to start. Nothing to manage.</h2><p>We set it up for your business. After that it runs in the background.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h4>Book a 15-minute demo</h4><p>We show both agents working and talk through how your calls and reviews are handled today.</p></div>
+    <div class="step"><div class="n">2</div><h4>We set it up for you</h4><p>We configure the agents for your business, usually within the same week.</p></div>
+    <div class="step"><div class="n">3</div><h4>Enquiries and reviews arrive</h4><p>You get missed-call enquiries on your phone, and your Google reviews start to grow.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head center"><span class="eyebrow">Who it's for</span><h2>Built for busy service businesses</h2><p>Anywhere a missed call is a lost customer and a Google review wins the next one.</p></div>
+  <div class="chips"><span>Dental clinics</span><span>Physio and allied health</span><span>Beauty salons</span><span>Laser clinics</span><span>Other service businesses</span></div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="section-head center"><span class="eyebrow">Simple pricing</span><h2>One flat monthly fee</h2><p>No lock-in. Cancel anytime. Setup is included in your first month.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="pname">AI Receptionist</div><div class="amount">A$149<small>/mo</small></div><p>Never miss a call again.</p></div>
+    <div class="card price-card pop"><span class="badge">Most popular</span><div class="pname">Bundle</div><div class="amount">A$249<small>/mo</small></div><p>AI Receptionist plus Reputation Engine.</p></div>
+    <div class="card"><div class="pname">Reputation Engine</div><div class="amount">A$149<small>/mo</small></div><p>Automated review follow-up calls.</p></div>
+  </div>
+  <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/pricing/">See what's included</a></p>
+</div></section>
+<section><div class="wrap"><div class="band"><h2>Ready to stop missing calls and reviews?</h2><p>Book a free 15-minute demo. We'll show both agents and set it up for your business the same week.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary btn-lg" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo</a><a class="btn btn-ghost btn-lg" href="/calculator/">Try the calculator</a></div></div></div></section>
+</main>
+<footer class="site">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow gold"><span class="dot"></span>Two Agents, One Team</div>
-      <h2>Built to cover both ends of the phone call</h2>
-      <p>Most businesses lose money on two sides of the same problem: reviews that never get asked for, and calls that go unanswered. ReceptAI runs a dedicated AI agent for each.</p>
-    </div>
-
-    <div class="systems-grid">
-      <div class="system-card gold" id="reputation">
-        <span class="system-tag">Outbound</span>
-        <h3>Reputation Engine</h3>
-        <div class="when">Emma calls after the job's done.</div>
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/gr5XLcgvkkI" title="ReceptAI — Reputation Engine Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="mini-transcript">
-          <div class="line"><span class="who agent">Emma:</span> "Hi Dave, it's Emma from Nino's Plumbing — just checking how everything went with your hot water system today?"</div>
-          <div class="line"><span class="who">Dave:</span> "Yeah, good — sorted it quick."</div>
-          <div class="line"><span class="who agent">Emma:</span> "That's great to hear! Would you mind leaving a quick Google review? Link's on its way to your phone now."</div>
-        </div>
-        <ul class="feature-list">
-          <li>Calls every customer roughly 2 hours after the job</li>
-          <li>Reads their tone, not just their words</li>
-          <li>Happy customers get a Google review link on the spot</li>
-          <li>Unhappy ones get flagged to you privately, before they go public</li>
-        </ul>
-        <div class="system-price">A$149<span>/mo</span></div>
+    <div class="foot-grid">
+      <div>
+        <div class="logo-box"><img src="/logo.png" alt="ReceptAI"></div>
+        <p style="max-width:300px">AI voice agents that answer your calls and ask for your Google reviews, built for Australian service businesses.</p>
       </div>
-
-      <div class="system-card cyan" id="receptionist">
-        <span class="system-tag">Inbound</span>
-        <h3>AI Receptionist</h3>
-        <div class="when">Jake answers when the phone rings.</div>
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/54zKeygQ34A" title="ReceptAI — AI Receptionist Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="mini-transcript">
-          <div class="line"><span class="who agent">Jake:</span> "G'day, thanks for calling Nino's Plumbing — sorry we couldn't grab that, I'm Jake, the AI assistant. What can I help with today?"</div>
-          <div class="line"><span class="who">Caller:</span> "Hey, my hot water's out, need someone today if possible."</div>
-          <div class="line"><span class="who agent">Jake:</span> "No worries, I can get that locked in. What's the best number and a good time for someone to call you back?"</div>
-        </div>
-        <ul class="feature-list">
-          <li>Answers every call, 24/7 — including after hours</li>
-          <li>Qualifies the caller and captures job details</li>
-          <li>Sends the enquiry straight to your phone, ready to action</li>
-          <li>Handles pricing and FAQ questions without you lifting a finger</li>
-        </ul>
-        <div class="system-price">A$149<span>/mo</span></div>
+      <div>
+        <h4>Product</h4>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/calculator/">Missed-call calculator</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="https://www.linkedin.com/in/nima-saeidi-" rel="noopener">LinkedIn</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="tel:0423037860">0423 037 860</a>
+        <a href="mailto:hello@receptai.io">hello@receptai.io</a>
+        <a href="https://calendly.com/ninosasa-trades/30min">Book a free demo</a>
+        <span style="font-size:15px">Sydney, Australia</span>
       </div>
     </div>
+    <div class="legal"><span>&copy; 2026 ReceptAI. All rights reserved.</span><span>Estimates on this site are illustrative and not a guarantee of results.</span></div>
   </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow gold"><span class="dot"></span>How It Works</div>
-      <h2>Two tracks. Zero effort from you.</h2>
-      <p>Each agent runs its own process in the background. You don't dial, you don't chase — you just run your business.</p>
-    </div>
-
-    <div class="tracks">
-      <div class="track gold">
-        <div class="track-head">
-          <span class="track-badge">Track A — Outbound</span>
-          <h3>After the job's done, on autopilot</h3>
-        </div>
-        <div class="track-steps">
-          <div class="step">
-            <div class="num">01</div>
-            <h4>You mark the job done</h4>
-            <p>Takes ten seconds — that's the only thing you have to remember to do.</p>
-          </div>
-          <div class="step">
-            <div class="num">02</div>
-            <h4>Emma calls a couple hours later</h4>
-            <p>Checks in on the experience and detects sentiment in real time.</p>
-          </div>
-          <div class="step">
-            <div class="num">03</div>
-            <h4>Reviews roll in</h4>
-            <p>Happy customers get a direct review link by SMS. Unhappy ones get flagged to you first.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="track cyan">
-        <div class="track-head">
-          <span class="track-badge">Track B — Inbound</span>
-          <h3>When the phone rings, in real time</h3>
-        </div>
-        <div class="track-steps">
-          <div class="step">
-            <div class="num">01</div>
-            <h4>Call comes in</h4>
-            <p>Jake picks up in under 2 seconds, any time of day — even after hours or when you're on a job.</p>
-          </div>
-          <div class="step">
-            <div class="num">02</div>
-            <h4>Jake qualifies the caller</h4>
-            <p>Gets the job, the urgency, and the contact details — no scripts, no robotic prompts.</p>
-          </div>
-          <div class="step">
-            <div class="num">03</div>
-            <h4>You get the enquiry</h4>
-            <p>Details land straight on your phone, ready to action. No voicemail, no missed lead.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="calculator">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow gold"><span class="dot"></span>Missed-Call Calculator</div>
-      <h2>What are missed calls costing your practice?</h2>
-      <p>Answer a few questions about your calls. It takes under a minute, and the numbers are yours, not ours.</p>
-    </div>
-
-    <div class="calc">
-      <div class="calc-card">
-        <h3>Your practice</h3>
-        <div class="calc-chips" id="cType" role="group" aria-label="Business type"></div>
-        <div class="calc-note">Starting points only. Change them to match your numbers.</div>
-        <div id="cInputs"></div>
-        <details>
-          <summary>Adjust the assumptions</summary>
-          <div id="cAdv"></div>
-        </details>
-      </div>
-
-      <div class="calc-card calc-result">
-        <div class="calc-eyebrow">Estimated revenue lost to missed calls</div>
-        <div class="calc-big" id="cLost">A$0 / year</div>
-        <div class="calc-sub" id="cLostSub"></div>
-
-        <div class="calc-locked" id="cLocked">
-          <h4>Get your full report by email</h4>
-          <div class="calc-sub">We will email you the full breakdown: how many calls and new patients you are losing each month, how much ReceptAI could win back, and a one-page summary you can share with your practice owner.</div>
-          <form class="calc-form" id="cForm" novalidate>
-            <div class="two"><input type="text" id="cName" placeholder="Your name" autocomplete="name" required><input type="text" id="cClinic" placeholder="Practice name" autocomplete="organization" required></div>
-            <div class="two"><input type="email" id="cEmail" placeholder="Email" autocomplete="email" required><input type="tel" id="cPhone" placeholder="Phone (optional)" autocomplete="tel"></div>
-            <input class="calc-hp" type="text" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <label class="calc-consent"><input type="checkbox" id="cConsent" required><span>I agree to ReceptAI contacting me about this report and its services. I can opt out at any time.</span></label>
-            <button class="calc-btn" id="cSend" type="submit">Email me my full report →</button>
-            <div class="calc-msg" id="cMsg" role="status"></div>
-          </form>
-        </div>
-
-        <div class="calc-locked" id="cOpen" hidden>
-          <h4>Your report is on its way</h4>
-          <div class="calc-sub" id="cSent">Check your inbox in a few minutes. If it does not arrive, look in your junk folder.</div>
-          <div class="hero-ctas" style="margin-top:20px"><a class="btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo →</a></div>
-        </div>
-        <div class="calc-foot">An estimate from the numbers you enter, not a guarantee of results.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow"><span class="dot"></span>Simple Pricing</div>
-      <h2>One flat monthly fee. No surprises.</h2>
-      <p>Cancel anytime. Setup is included in your first month.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="price-card gold-edge">
-        <div class="pname">Reputation Engine</div>
-        <div class="pamount">A$149<span>/mo</span></div>
-        <div class="pdesc">Automated review follow-up calls</div>
-        <ul>
-          <li>AI voice follow-up calls post-job</li>
-          <li>Sentiment detection and routing</li>
-          <li>Google review link via SMS</li>
-          <li>Owner alert for unhappy customers</li>
-          <li>Monthly performance report</li>
-        </ul>
-        <a class="price-cta" href="https://calendly.com/ninosasa-trades/30min">Book a Demo</a>
-      </div>
-
-      <div class="price-card bundle">
-        <span class="badge-popular">MOST POPULAR</span>
-        <div class="pname">Bundle</div>
-        <div class="pamount">A$249<span>/mo</span></div>
-        <div class="pdesc">Reputation Engine + AI Receptionist</div>
-        <ul>
-          <li>Everything in Reputation Engine</li>
-          <li>Everything in AI Receptionist</li>
-          <li>One dashboard for both agents</li>
-          <li>SMS follow-up for missed callers</li>
-          <li>Priority support</li>
-        </ul>
-        <a class="price-cta" href="https://calendly.com/ninosasa-trades/30min">Book a Demo</a>
-      </div>
-
-      <div class="price-card cyan-edge">
-        <div class="pname">AI Receptionist</div>
-        <div class="pamount">A$149<span>/mo</span></div>
-        <div class="pdesc">Never miss a call again</div>
-        <ul>
-          <li>AI answers calls 24/7</li>
-          <li>Takes caller name, number and reason, sent to you</li>
-          <li>Captures lead details by SMS</li>
-          <li>Handles FAQs and pricing questions</li>
-          <li>Australian accent and local tone</li>
-        </ul>
-        <a class="price-cta" href="https://calendly.com/ninosasa-trades/30min">Book a Demo</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="finalcta">
-      <h2>Ready to stop missing calls<br>and reviews?</h2>
-      <p>Book a free 15-minute demo. We'll show both agents running live and set it up for your business the same week.</p>
-      <a class="btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book Your Free Demo →</a>
-    </div>
-  </div>
-</section>
-
-<footer class="wrap">
-  <span>© 2026 ReceptAI — All rights reserved.</span>
-  <a href="https://receptai.io">receptai.io</a>
 </footer>
-
-
 <script>
-(function(){
-  // Set to the Make.com webhook URL when the lead form is connected. While empty, the page runs in preview mode.
-  var WEBHOOK_URL = "https://hook.eu2.make.com/2iiqnl5oahzch3ds27ny7hd1me91xdcg";
-  var TYPES = {
-    "Dental":{calls:80,miss:25,enq:35,lost:70,val:600},
-    "Beauty salon":{calls:50,miss:30,enq:40,lost:75,val:250},
-    "Physio / allied health":{calls:60,miss:25,enq:35,lost:70,val:450},
-    "Laser clinic":{calls:40,miss:30,enq:45,lost:75,val:400}
-  };
-  var MAIN = [["calls","Calls per week",10,300,5,""],["miss","Calls that go unanswered",5,60,1,"%"],["val","Value of a new patient, first 12 months",50,3000,10,"$"]];
-  var ADV = [["enq","Of those, genuine new-patient enquiries",10,80,1,"%"],["lost","Of those, callers who never call back",30,95,1,"%"],["cap","Callers ReceptAI captures details from",50,100,1,"%"],["conv","Captured enquiries you turn into patients",10,80,1,"%"]];
-  var S = Object.assign({type:"Dental",cap:85,conv:35}, TYPES.Dental), R = {};
-  var $ = function(i){return document.getElementById(i);};
-  var money = function(n){return "A$"+Math.round(n).toLocaleString("en-AU");};
-  function field(f){return '<div class="calc-f"><label for="c_'+f[0]+'">'+f[1]+'<output id="o_'+f[0]+'"></output></label><input type="range" id="c_'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+S[f[0]]+'"></div>';}
-  function build(){
-    $("cType").innerHTML = "";
-    Object.keys(TYPES).forEach(function(k){
-      var b = document.createElement("button"); b.type="button"; b.textContent=k; b.className = S.type===k?"on":""; b.setAttribute("aria-pressed", S.type===k);
-      b.onclick = function(){Object.assign(S, TYPES[k], {type:k}); build(); calc();};
-      $("cType").appendChild(b);
-    });
-    $("cInputs").innerHTML = MAIN.map(field).join("");
-    $("cAdv").innerHTML = ADV.map(field).join("");
-    MAIN.concat(ADV).forEach(function(f){ $("c_"+f[0]).oninput = function(e){S[f[0]]=+e.target.value; calc();}; });
-  }
-  function calc(){
-    var wk = 52/12;
-    var missed = S.calls*wk*S.miss/100, enq = missed*S.enq/100, lostEnq = enq*S.lost/100;
-    var lostRev = lostEnq*0.5*S.val;                       // about half would have booked if answered
-    var recPts = lostEnq*S.cap/100*S.conv/100, recRev = recPts*S.val;
-    R = {missed:missed, enq:lostEnq, lostRev:lostRev, recPts:recPts, recRev:recRev};
-    MAIN.concat(ADV).forEach(function(f){ $("o_"+f[0]).textContent = f[5]==="$" ? money(S[f[0]]) : S[f[0]]+f[5]; });
-    $("cLost").textContent = money(lostRev*12)+" / year";
-    $("cLostSub").textContent = "About "+Math.round(missed)+" unanswered calls a month, and roughly "+Math.round(lostEnq)+" new-patient enquiries who go to someone else.";
-  }
-  $("cForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var msg = $("cMsg"); msg.className = "calc-msg"; msg.textContent = "";
-    if ($("cHp").value) return;
-    var name=$("cName").value.trim(), clinic=$("cClinic").value.trim(), email=$("cEmail").value.trim(), phone=$("cPhone").value.trim();
-    if (!name || !clinic || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className="calc-msg err"; msg.textContent="Please add your name, practice and a valid email."; return; }
-    if (!$("cConsent").checked) { msg.className="calc-msg err"; msg.textContent="Please tick the box so we can send your report."; return; }
-    var payload = {name:name, clinic:clinic, email:email, phone:phone, consent:true, type:S.type, calls_per_week:S.calls, missed_pct:S.miss, value_per_patient:S.val, enquiry_pct:S.enq, no_callback_pct:S.lost, capture_pct:S.cap, convert_pct:S.conv, lost_per_year:Math.round(R.lostRev*12), recovered_per_month:Math.round(R.recRev), recovered_patients:+R.recPts.toFixed(1), missed_calls_month:Math.round(R.missed), enquiries_lost_month:Math.round(R.enq), source:"receptai.io calculator"};
-    function reveal(note){ $("cLocked").hidden=true; $("cOpen").hidden=false; if(note){ $("cSent").textContent=note; } }
-    if (!WEBHOOK_URL) { reveal("Preview mode: the email form is not connected yet, so nothing was sent."); return; }
-    $("cSend").disabled = true; msg.textContent = "Sending...";
-    var body = new URLSearchParams(); Object.keys(payload).forEach(function(k){ body.append(k, payload[k]); });
-    fetch(WEBHOOK_URL, {method:"POST", mode:"no-cors", body:body})
-      .then(function(){ reveal("We are emailing your report to "+email+". Check your inbox in a few minutes, and your junk folder if it does not arrive."); })
-      .catch(function(){ $("cSend").disabled=false; msg.className="calc-msg err"; msg.textContent="Something went wrong. Please try again, or email hello@receptai.io."; });
-  });
-  build(); calc();
-})();
+(function(){var b=document.getElementById("burger"),m=document.getElementById("menu");if(!b)return;
+b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){m.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();
 </script>
-
 </body>
 </html>

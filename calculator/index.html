@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-Call Calculator | ReceptAI</title>
+<meta name="description" content="Estimate how much new-patient revenue your clinic or salon loses to missed calls each year. Free calculator from ReceptAI.">
+<link rel="canonical" href="https://receptai.io/calculator">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Missed-Call Calculator | ReceptAI">
+<meta property="og:description" content="Estimate how much new-patient revenue your clinic or salon loses to missed calls each year. Free calculator from ReceptAI.">
+<meta property="og:image" content="https://receptai.io/logo.png">
+<meta property="og:url" content="https://receptai.io/calculator">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="ReceptAI home"><img src="/logo.png" alt="ReceptAI" width="140" height="34"></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/calculator/" aria-current="page">Calculator</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+      <a class="btn btn-primary btn-mobile" href="https://calendly.com/ninosasa-trades/30min">Book a Free Demo</a>
+    </nav>
+    <div class="nav-right">
+      <a class="tel" href="tel:0423037860">0423 037 860</a>
+      <a class="btn btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free Demo</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><h1>What are missed calls costing your practice?</h1><p>Answer a few questions about your calls. It takes under a minute, and the numbers are yours, not ours.</p></div></section>
+
+<section style="padding-top:24px"><div class="wrap">
+<div class="calc">
+  <div class="calc-card">
+    <h3>Your practice</h3>
+    <div class="calc-chips" id="cType" role="group" aria-label="Business type"></div>
+    <div class="calc-note">Starting points only. Change them to match your numbers.</div>
+    <div id="cInputs"></div>
+    <details><summary>Adjust the assumptions</summary><div id="cAdv"></div></details>
+  </div>
+  <div class="calc-card calc-result">
+    <div class="calc-eyebrow">Estimated revenue lost to missed calls</div>
+    <div class="calc-big" id="cLost">A$0 / year</div>
+    <div class="calc-sub" id="cLostSub"></div>
+    <div class="calc-locked" id="cLocked">
+      <h4>Get your full report by email</h4>
+      <div class="calc-sub">We'll email you the full breakdown: how many calls and new patients you're losing each month, how much ReceptAI could win back, and a summary you can share with your practice owner.</div>
+      <form class="calc-form" id="cForm" novalidate>
+        <div class="two"><input type="text" id="cName" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input type="text" id="cClinic" placeholder="Practice name" autocomplete="organization" aria-label="Practice name" required></div>
+        <div class="two"><input type="email" id="cEmail" placeholder="Email" autocomplete="email" aria-label="Email" required><input type="tel" id="cPhone" placeholder="Phone (optional)" autocomplete="tel" aria-label="Phone"></div>
+        <input class="calc-hp" type="text" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="calc-consent"><input type="checkbox" id="cConsent" required><span>I agree to ReceptAI contacting me about this report and its services. I can opt out at any time. See our <a href="/privacy/">privacy policy</a>.</span></label>
+        <button class="calc-btn" id="cSend" type="submit">Email me my full report</button>
+        <div class="calc-msg" id="cMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="calc-locked" id="cOpen" hidden>
+      <h4>Your report is on its way</h4>
+      <div class="calc-sub" id="cSent">Check your inbox in a few minutes. If it does not arrive, look in your junk folder.</div>
+      <p style="margin-top:20px"><a class="btn btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo</a></p>
+    </div>
+    <div class="calc-foot">An estimate from the numbers you enter, not a guarantee of results.</div>
+  </div>
+</div>
+<div class="prose" style="margin-top:44px">
+  <h2>How the estimate is worked out</h2>
+  <p>Unanswered calls per month, times the share that are genuine new-patient enquiries, times the share who never call back (they try another practice), gives the enquiries you lose. About half of those would have become patients if someone had answered. That, times the value of a new patient, is the revenue lost.</p>
+  <p>With ReceptAI, most of those callers leave their name, number and reason, and your team calls them back. The recovery figure in your emailed report assumes you convert those callbacks at a lower rate than a live booking.</p>
+</div>
+</div></section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-box"><img src="/logo.png" alt="ReceptAI"></div>
+        <p style="max-width:300px">AI voice agents that answer your calls and ask for your Google reviews, built for Australian service businesses.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/calculator/">Missed-call calculator</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="https://www.linkedin.com/in/nima-saeidi-" rel="noopener">LinkedIn</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="tel:0423037860">0423 037 860</a>
+        <a href="mailto:hello@receptai.io">hello@receptai.io</a>
+        <a href="https://calendly.com/ninosasa-trades/30min">Book a free demo</a>
+        <span style="font-size:15px">Sydney, Australia</span>
+      </div>
+    </div>
+    <div class="legal"><span>&copy; 2026 ReceptAI. All rights reserved.</span><span>Estimates on this site are illustrative and not a guarantee of results.</span></div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById("burger"),m=document.getElementById("menu");if(!b)return;
+b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){m.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();
+</script>
+<script src="/assets/calc.js"></script>
+</body>
+</html>
