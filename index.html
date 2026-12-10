@@ -324,6 +324,47 @@
     display:flex;justify-content:space-between;align-items:center;
     font-size:13.5px;color:var(--ink-faint);flex-wrap:wrap;gap:12px;
   }
+
+  /* ---------- MISSED-CALL CALCULATOR ---------- */
+  .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start;}
+  @media (max-width:920px){.calc{grid-template-columns:1fr;}}
+  .calc-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;}
+  .calc-card h3{font-size:18px;margin-bottom:4px;}
+  .calc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
+  .calc-chips button{font:500 13.5px 'Inter',sans-serif;color:var(--ink-dim);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:9px 15px;cursor:pointer;}
+  .calc-chips button.on{color:#0a0e17;background:linear-gradient(90deg,var(--cyan),var(--gold));border-color:transparent;font-weight:600;}
+  .calc-note{font-size:12.5px;color:var(--ink-faint);}
+  .calc-f{margin:20px 0 0;}
+  .calc-f label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:500;margin-bottom:8px;}
+  .calc-f output{font-family:'IBM Plex Mono',monospace;color:var(--cyan);}
+  .calc-f small{display:block;color:var(--ink-faint);font-size:12.5px;margin-top:6px;}
+  .calc input[type=range]{width:100%;accent-color:var(--cyan);}
+  .calc details{margin-top:22px;border-top:1px solid var(--border);padding-top:14px;}
+  .calc summary{cursor:pointer;font-size:14px;color:var(--ink-dim);}
+  .calc-result{border-top:2px solid var(--gold);}
+  .calc-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);}
+  .calc-big{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:10px 0 6px;color:var(--gold);}
+  .calc-sub{color:var(--ink-dim);font-size:14.5px;}
+  .calc-locked{margin-top:22px;border-top:1px solid var(--border);padding-top:20px;}
+  .calc-locked h4{font-family:'Sora',sans-serif;font-size:16px;margin:0 0 6px;}
+  .calc-blur{filter:blur(6px);user-select:none;pointer-events:none;margin:14px 0;}
+  .calc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .calc-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .calc-kpi b{display:block;font-family:'Sora',sans-serif;font-size:21px;color:var(--cyan);}
+  .calc-kpi span{font-size:12.5px;color:var(--ink-dim);}
+  .calc-form{display:grid;gap:10px;margin-top:14px;}
+  .calc-form input[type=text],.calc-form input[type=email],.calc-form input[type=tel]{width:100%;font:15px 'Inter',sans-serif;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .calc-form input::placeholder{color:var(--ink-faint);}
+  .calc-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:520px){.calc-form .two{grid-template-columns:1fr;}}
+  .calc-consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-dim);}
+  .calc-consent input{margin-top:3px;accent-color:var(--cyan);}
+  .calc-btn{border:0;cursor:pointer;font:600 15px 'Inter',sans-serif;background:linear-gradient(90deg,var(--cyan),var(--gold));color:#0a0e17;padding:14px 22px;border-radius:999px;}
+  .calc-btn:disabled{opacity:.6;cursor:default;}
+  .calc-msg{font-size:13.5px;color:var(--ink-dim);min-height:18px;}
+  .calc-msg.err{color:var(--coral);}
+  .calc-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
+  .calc-foot{font-size:12px;color:var(--ink-faint);margin-top:16px;}
 </style>
 </head>
 <body>
@@ -334,6 +375,7 @@
     <nav class="navlinks">
       <a href="#reputation">Reputation Engine</a>
       <a href="#receptionist">AI Receptionist</a>
+      <a href="#calculator">Missed-Call Calculator</a>
       <a href="#pricing">Pricing</a>
     </nav>
     <a class="navcta" href="https://calendly.com/ninosasa-trades/30min">Book a Demo</a>
@@ -523,6 +565,64 @@
   </div>
 </section>
 
+<section id="calculator">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow gold"><span class="dot"></span>Missed-Call Calculator</div>
+      <h2>What are missed calls costing your practice?</h2>
+      <p>Answer a few questions about your calls. It takes under a minute, and the numbers are yours, not ours.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-card">
+        <h3>Your practice</h3>
+        <div class="calc-chips" id="cType" role="group" aria-label="Business type"></div>
+        <div class="calc-note">Starting points only. Change them to match your numbers.</div>
+        <div id="cInputs"></div>
+        <details>
+          <summary>Adjust the assumptions</summary>
+          <div id="cAdv"></div>
+        </details>
+      </div>
+
+      <div class="calc-card calc-result">
+        <div class="calc-eyebrow">Estimated revenue lost to missed calls</div>
+        <div class="calc-big" id="cLost">A$0 / year</div>
+        <div class="calc-sub" id="cLostSub"></div>
+
+        <div class="calc-locked" id="cLocked">
+          <h4>Get your full report</h4>
+          <div class="calc-sub">See how much of that you could win back, the monthly breakdown, and a one-page summary you can share with your practice owner.</div>
+          <div class="calc-blur" aria-hidden="true">
+            <div class="calc-kpis"><div class="calc-kpi"><b>A$ ••••</b><span>Recovered per month</span></div><div class="calc-kpi"><b>•• patients</b><span>New patients recovered</span></div></div>
+          </div>
+          <form class="calc-form" id="cForm" novalidate>
+            <div class="two"><input type="text" id="cName" placeholder="Your name" autocomplete="name" required><input type="text" id="cClinic" placeholder="Practice name" autocomplete="organization" required></div>
+            <div class="two"><input type="email" id="cEmail" placeholder="Email" autocomplete="email" required><input type="tel" id="cPhone" placeholder="Phone (optional)" autocomplete="tel"></div>
+            <input class="calc-hp" type="text" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="calc-consent"><input type="checkbox" id="cConsent" required><span>I agree to ReceptAI contacting me about this report and its services. I can opt out at any time.</span></label>
+            <button class="calc-btn" id="cSend" type="submit">Show and email my report →</button>
+            <div class="calc-msg" id="cMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="calc-locked" id="cOpen" hidden>
+          <h4>Your full report</h4>
+          <div class="calc-kpis">
+            <div class="calc-kpi"><b id="kRec">A$0</b><span>Estimated recovered per month</span></div>
+            <div class="calc-kpi"><b id="kPts">0</b><span>New patients recovered per month</span></div>
+            <div class="calc-kpi"><b id="kMiss">0</b><span>Missed calls per month</span></div>
+            <div class="calc-kpi"><b id="kEnq">0</b><span>New enquiries lost per month</span></div>
+          </div>
+          <div class="calc-sub" style="margin-top:16px">When a call goes unanswered, ReceptAI picks up, takes the caller's name, number and reason, and sends it to your team to call back. The recovery figure assumes you convert those callbacks at a lower rate than a live booking.</div>
+          <div class="hero-ctas" style="margin-top:20px"><a class="btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo →</a></div>
+        </div>
+        <div class="calc-foot">An estimate from the numbers you enter, not a guarantee of results.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap">
     <div class="section-head">
@@ -592,6 +692,67 @@
   <span>© 2026 ReceptAI — All rights reserved.</span>
   <a href="https://receptai.io">receptai.io</a>
 </footer>
+
+
+<script>
+(function(){
+  // Set to the Make.com webhook URL when the lead form is connected. While empty, the page runs in preview mode.
+  var WEBHOOK_URL = "";
+  var TYPES = {
+    "Dental":{calls:80,miss:25,enq:35,lost:70,val:600},
+    "Beauty salon":{calls:50,miss:30,enq:40,lost:75,val:250},
+    "Physio / allied health":{calls:60,miss:25,enq:35,lost:70,val:450},
+    "Laser clinic":{calls:40,miss:30,enq:45,lost:75,val:400}
+  };
+  var MAIN = [["calls","Calls per week",10,300,5,""],["miss","Calls that go unanswered",5,60,1,"%"],["val","Value of a new patient, first 12 months",50,3000,10,"$"]];
+  var ADV = [["enq","Of those, genuine new-patient enquiries",10,80,1,"%"],["lost","Of those, callers who never call back",30,95,1,"%"],["cap","Callers ReceptAI captures details from",50,100,1,"%"],["conv","Captured enquiries you turn into patients",10,80,1,"%"]];
+  var S = Object.assign({type:"Dental",cap:85,conv:35}, TYPES.Dental), R = {};
+  var $ = function(i){return document.getElementById(i);};
+  var money = function(n){return "A$"+Math.round(n).toLocaleString("en-AU");};
+  function field(f){return '<div class="calc-f"><label for="c_'+f[0]+'">'+f[1]+'<output id="o_'+f[0]+'"></output></label><input type="range" id="c_'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+S[f[0]]+'"></div>';}
+  function build(){
+    $("cType").innerHTML = "";
+    Object.keys(TYPES).forEach(function(k){
+      var b = document.createElement("button"); b.type="button"; b.textContent=k; b.className = S.type===k?"on":""; b.setAttribute("aria-pressed", S.type===k);
+      b.onclick = function(){Object.assign(S, TYPES[k], {type:k}); build(); calc();};
+      $("cType").appendChild(b);
+    });
+    $("cInputs").innerHTML = MAIN.map(field).join("");
+    $("cAdv").innerHTML = ADV.map(field).join("");
+    MAIN.concat(ADV).forEach(function(f){ $("c_"+f[0]).oninput = function(e){S[f[0]]=+e.target.value; calc();}; });
+  }
+  function calc(){
+    var wk = 52/12;
+    var missed = S.calls*wk*S.miss/100, enq = missed*S.enq/100, lostEnq = enq*S.lost/100;
+    var lostRev = lostEnq*0.5*S.val;                       // about half would have booked if answered
+    var recPts = lostEnq*S.cap/100*S.conv/100, recRev = recPts*S.val;
+    R = {missed:missed, enq:lostEnq, lostRev:lostRev, recPts:recPts, recRev:recRev};
+    MAIN.concat(ADV).forEach(function(f){ $("o_"+f[0]).textContent = f[5]==="$" ? money(S[f[0]]) : S[f[0]]+f[5]; });
+    $("cLost").textContent = money(lostRev*12)+" / year";
+    $("cLostSub").textContent = "About "+Math.round(missed)+" unanswered calls a month, and roughly "+Math.round(lostEnq)+" new-patient enquiries who go to someone else.";
+    $("kRec").textContent = money(recRev);
+    $("kPts").textContent = recPts.toFixed(1);
+    $("kMiss").textContent = Math.round(missed);
+    $("kEnq").textContent = Math.round(lostEnq);
+  }
+  $("cForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var msg = $("cMsg"); msg.className = "calc-msg"; msg.textContent = "";
+    if ($("cHp").value) return;
+    var name=$("cName").value.trim(), clinic=$("cClinic").value.trim(), email=$("cEmail").value.trim(), phone=$("cPhone").value.trim();
+    if (!name || !clinic || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className="calc-msg err"; msg.textContent="Please add your name, practice and a valid email."; return; }
+    if (!$("cConsent").checked) { msg.className="calc-msg err"; msg.textContent="Please tick the box so we can send your report."; return; }
+    var payload = {name:name, clinic:clinic, email:email, phone:phone, consent:true, type:S.type, calls_per_week:S.calls, missed_pct:S.miss, value_per_patient:S.val, enquiry_pct:S.enq, no_callback_pct:S.lost, capture_pct:S.cap, convert_pct:S.conv, lost_per_year:Math.round(R.lostRev*12), recovered_per_month:Math.round(R.recRev), source:"receptai.io calculator"};
+    function reveal(note){ $("cLocked").hidden=true; $("cOpen").hidden=false; if(note){ var n=document.createElement("div"); n.className="calc-foot"; n.textContent=note; $("cOpen").appendChild(n);} }
+    if (!WEBHOOK_URL) { reveal("Preview mode: the email form is not connected yet, so nothing was sent."); return; }
+    $("cSend").disabled = true; msg.textContent = "Sending...";
+    fetch(WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error("bad"); reveal("We have emailed your report to "+email+". Check your junk folder if it does not arrive in a few minutes."); })
+      .catch(function(){ $("cSend").disabled=false; msg.className="calc-msg err"; msg.textContent="Something went wrong. Please try again, or email hello@receptai.io."; });
+  });
+  build(); calc();
+})();
+</script>
 
 </body>
 </html>
