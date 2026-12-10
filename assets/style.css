@@ -34,7 +34,7 @@ section{padding:84px 0}
 .skip:focus{left:8px}
 header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.brand img{height:34px;width:auto}
+.brand img{height:46px;width:auto}
 .menu{display:flex;align-items:center;gap:6px}
 .menu a{color:var(--ink);font-weight:500;font-size:15px;padding:9px 12px;border-radius:10px;white-space:nowrap}
 .menu .btn-mobile{display:none}
@@ -211,3 +211,5 @@ footer.site .logo-box img{height:28px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .menu a.btn-primary,.menu a.btn-primary:hover{color:#fff;background:var(--brand)}
 .menu a.btn-primary:hover{background:var(--brand-d)}
+footer.site .foot-logo{margin-bottom:14px}
+footer.site .foot-logo img{height:48px;width:auto}
