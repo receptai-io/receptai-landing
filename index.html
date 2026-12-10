@@ -591,30 +591,21 @@
         <div class="calc-sub" id="cLostSub"></div>
 
         <div class="calc-locked" id="cLocked">
-          <h4>Get your full report</h4>
-          <div class="calc-sub">See how much of that you could win back, the monthly breakdown, and a one-page summary you can share with your practice owner.</div>
-          <div class="calc-blur" aria-hidden="true">
-            <div class="calc-kpis"><div class="calc-kpi"><b>A$ ••••</b><span>Recovered per month</span></div><div class="calc-kpi"><b>•• patients</b><span>New patients recovered</span></div></div>
-          </div>
+          <h4>Get your full report by email</h4>
+          <div class="calc-sub">We will email you the full breakdown: how many calls and new patients you are losing each month, how much ReceptAI could win back, and a one-page summary you can share with your practice owner.</div>
           <form class="calc-form" id="cForm" novalidate>
             <div class="two"><input type="text" id="cName" placeholder="Your name" autocomplete="name" required><input type="text" id="cClinic" placeholder="Practice name" autocomplete="organization" required></div>
             <div class="two"><input type="email" id="cEmail" placeholder="Email" autocomplete="email" required><input type="tel" id="cPhone" placeholder="Phone (optional)" autocomplete="tel"></div>
             <input class="calc-hp" type="text" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="calc-consent"><input type="checkbox" id="cConsent" required><span>I agree to ReceptAI contacting me about this report and its services. I can opt out at any time.</span></label>
-            <button class="calc-btn" id="cSend" type="submit">Show and email my report →</button>
+            <button class="calc-btn" id="cSend" type="submit">Email me my full report →</button>
             <div class="calc-msg" id="cMsg" role="status"></div>
           </form>
         </div>
 
         <div class="calc-locked" id="cOpen" hidden>
-          <h4>Your full report</h4>
-          <div class="calc-kpis">
-            <div class="calc-kpi"><b id="kRec">A$0</b><span>Estimated recovered per month</span></div>
-            <div class="calc-kpi"><b id="kPts">0</b><span>New patients recovered per month</span></div>
-            <div class="calc-kpi"><b id="kMiss">0</b><span>Missed calls per month</span></div>
-            <div class="calc-kpi"><b id="kEnq">0</b><span>New enquiries lost per month</span></div>
-          </div>
-          <div class="calc-sub" style="margin-top:16px">When a call goes unanswered, ReceptAI picks up, takes the caller's name, number and reason, and sends it to your team to call back. The recovery figure assumes you convert those callbacks at a lower rate than a live booking.</div>
+          <h4>Your report is on its way</h4>
+          <div class="calc-sub" id="cSent">Check your inbox in a few minutes. If it does not arrive, look in your junk folder.</div>
           <div class="hero-ctas" style="margin-top:20px"><a class="btn-primary" href="https://calendly.com/ninosasa-trades/30min">Book a Free 15-Min Demo →</a></div>
         </div>
         <div class="calc-foot">An estimate from the numbers you enter, not a guarantee of results.</div>
@@ -697,7 +688,7 @@
 <script>
 (function(){
   // Set to the Make.com webhook URL when the lead form is connected. While empty, the page runs in preview mode.
-  var WEBHOOK_URL = "";
+  var WEBHOOK_URL = "https://hook.eu2.make.com/2iiqnl5oahzch3ds27ny7hd1me91xdcg";
   var TYPES = {
     "Dental":{calls:80,miss:25,enq:35,lost:70,val:600},
     "Beauty salon":{calls:50,miss:30,enq:40,lost:75,val:250},
@@ -730,10 +721,6 @@
     MAIN.concat(ADV).forEach(function(f){ $("o_"+f[0]).textContent = f[5]==="$" ? money(S[f[0]]) : S[f[0]]+f[5]; });
     $("cLost").textContent = money(lostRev*12)+" / year";
     $("cLostSub").textContent = "About "+Math.round(missed)+" unanswered calls a month, and roughly "+Math.round(lostEnq)+" new-patient enquiries who go to someone else.";
-    $("kRec").textContent = money(recRev);
-    $("kPts").textContent = recPts.toFixed(1);
-    $("kMiss").textContent = Math.round(missed);
-    $("kEnq").textContent = Math.round(lostEnq);
   }
   $("cForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -742,12 +729,13 @@
     var name=$("cName").value.trim(), clinic=$("cClinic").value.trim(), email=$("cEmail").value.trim(), phone=$("cPhone").value.trim();
     if (!name || !clinic || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className="calc-msg err"; msg.textContent="Please add your name, practice and a valid email."; return; }
     if (!$("cConsent").checked) { msg.className="calc-msg err"; msg.textContent="Please tick the box so we can send your report."; return; }
-    var payload = {name:name, clinic:clinic, email:email, phone:phone, consent:true, type:S.type, calls_per_week:S.calls, missed_pct:S.miss, value_per_patient:S.val, enquiry_pct:S.enq, no_callback_pct:S.lost, capture_pct:S.cap, convert_pct:S.conv, lost_per_year:Math.round(R.lostRev*12), recovered_per_month:Math.round(R.recRev), source:"receptai.io calculator"};
-    function reveal(note){ $("cLocked").hidden=true; $("cOpen").hidden=false; if(note){ var n=document.createElement("div"); n.className="calc-foot"; n.textContent=note; $("cOpen").appendChild(n);} }
+    var payload = {name:name, clinic:clinic, email:email, phone:phone, consent:true, type:S.type, calls_per_week:S.calls, missed_pct:S.miss, value_per_patient:S.val, enquiry_pct:S.enq, no_callback_pct:S.lost, capture_pct:S.cap, convert_pct:S.conv, lost_per_year:Math.round(R.lostRev*12), recovered_per_month:Math.round(R.recRev), recovered_patients:+R.recPts.toFixed(1), missed_calls_month:Math.round(R.missed), enquiries_lost_month:Math.round(R.enq), source:"receptai.io calculator"};
+    function reveal(note){ $("cLocked").hidden=true; $("cOpen").hidden=false; if(note){ $("cSent").textContent=note; } }
     if (!WEBHOOK_URL) { reveal("Preview mode: the email form is not connected yet, so nothing was sent."); return; }
     $("cSend").disabled = true; msg.textContent = "Sending...";
-    fetch(WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(payload)})
-      .then(function(r){ if(!r.ok) throw new Error("bad"); reveal("We have emailed your report to "+email+". Check your junk folder if it does not arrive in a few minutes."); })
+    var body = new URLSearchParams(); Object.keys(payload).forEach(function(k){ body.append(k, payload[k]); });
+    fetch(WEBHOOK_URL, {method:"POST", mode:"no-cors", body:body})
+      .then(function(){ reveal("We are emailing your report to "+email+". Check your inbox in a few minutes, and your junk folder if it does not arrive."); })
       .catch(function(){ $("cSend").disabled=false; msg.className="calc-msg err"; msg.textContent="Something went wrong. Please try again, or email hello@receptai.io."; });
   });
   build(); calc();
