@@ -213,3 +213,12 @@ footer.site .logo-box img{height:28px}
 .menu a.btn-primary:hover{background:var(--brand-d)}
 footer.site .foot-logo{margin-bottom:14px}
 footer.site .foot-logo img{height:48px;width:auto}
+.social{display:inline-flex;gap:8px;align-items:center}
+.social a{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;border:1px solid #cdd7e5;color:#0E2A47;transition:.15s}
+.social a svg{width:16px;height:16px}
+.social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+footer.site .social a{border-color:#2c3a55;color:#b9c4d8}
+footer.site .social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.social-foot{margin-top:6px}
+@media(max-width:700px){.social-head{display:none}}
+footer.site .social a{display:inline-flex;width:34px;height:34px;padding:0;align-items:center;justify-content:center}
