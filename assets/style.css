@@ -224,3 +224,14 @@ footer.site .social a:hover{background:var(--brand);border-color:var(--brand);co
 footer.site .social a{display:inline-flex;width:34px;height:34px;padding:0;align-items:center;justify-content:center}
 .nav-right .btn{white-space:nowrap}
 .menu a{white-space:nowrap}
+/* dark header to match footer */
+header.site{background:#0f1a2e;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #1d2b45}
+.menu a{color:#dbe3f0}
+.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.menu a[aria-current=page]{color:#fff;background:rgba(255,255,255,.14)}
+.tel{color:#fff}
+.burger{background:transparent;border-color:#2c3a55}
+.burger span,.burger span::before,.burger span::after{background:#fff}
+header.site .social a{border-color:#2c3a55;color:#b9c4d8}
+header.site .social a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.menu{background:#0f1a2e;border-bottom-color:#1d2b45}
