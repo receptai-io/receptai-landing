@@ -222,3 +222,5 @@ footer.site .social a:hover{background:var(--brand);border-color:var(--brand);co
 .social-foot{margin-top:6px}
 @media(max-width:700px){.social-head{display:none}}
 footer.site .social a{display:inline-flex;width:34px;height:34px;padding:0;align-items:center;justify-content:center}
+.nav-right .btn{white-space:nowrap}
+.menu a{white-space:nowrap}
