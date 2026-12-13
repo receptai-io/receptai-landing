@@ -1,0 +1,24 @@
+# ReceptAI
+
+> AI voice agents for Australian clinics, salons and service businesses, based in Sydney.
+
+## What it does
+- AI Receptionist: answers calls the team misses (including after hours), answers common questions, takes the caller's name, number and reason, and sends the enquiry to the business. It does not book appointments yet.
+- Reputation Engine: calls customers after their visit and invites every customer to leave an honest Google review by email. If someone is unhappy, the owner is also alerted so they can follow up.
+
+## Who it is for
+Dental clinics, physio and allied health practices, beauty salons, laser clinics and other service businesses in Australia.
+
+## Pages
+- How it works: https://receptai.io/how-it-works/
+- Pricing: https://receptai.io/pricing/
+- FAQ: https://receptai.io/faq/
+- Missed-call calculator: https://receptai.io/calculator/
+- Dental clinics: https://receptai.io/for/dental-clinics/
+- Beauty salons: https://receptai.io/for/beauty-salons/
+- Physio and allied health: https://receptai.io/for/physio-and-allied-health/
+
+## Contact
+- Email: hello@receptai.io
+- Phone: +61 423 037 860
+- Book a 15-minute demo: https://calendly.com/ninosasa-trades/30min
