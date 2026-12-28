@@ -4,7 +4,7 @@
 
 ## What it does
 - AI Receptionist: answers calls the team misses (including after hours), answers common questions, takes the caller's name, number and reason, and sends the enquiry to the business. It does not book appointments yet.
-- Reputation Engine: calls customers after their visit and invites every customer to leave an honest Google review by email. If someone is unhappy, the owner is also alerted so they can follow up.
+- Reputation Engine: calls customers after their visit and offers every customer a Google review link by SMS so they can leave an honest review. If someone is unhappy, the owner is also alerted so they can follow up.
 
 ## Who it is for
 Dental clinics, physio and allied health practices, beauty salons, laser clinics and other service businesses in Australia.
